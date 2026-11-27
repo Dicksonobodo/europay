@@ -37,7 +37,7 @@ const Splash = () => {
       <div style={{ textAlign: 'center', zIndex: 1 }}>
         <div style={{
           width: 80, height: 80,
-          background: 'linear-gradient(135deg, #7c3aed, #2d1b69)',
+          background: 'linear-gradient(135deg, #8b5cf6 0%, #5b21b6 55%, #312e81 100%)',
           borderRadius: 24,
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           margin: '0 auto 20px',
@@ -57,7 +57,7 @@ const Splash = () => {
       {/* Center illustration */}
       <div style={{ zIndex: 1, textAlign: 'center' }}>
         <div style={{
-          background: 'linear-gradient(135deg, #0f0f1a 0%, #1e0a3c 50%, #2d1b69 100%)',
+          background: 'linear-gradient(135deg, #160d33 0%, #3b1a8a 52%, #4f46e5 100%)',
           borderRadius: 24,
           padding: '28px 24px',
           border: '1px solid rgba(124,58,237,0.3)',
@@ -68,7 +68,7 @@ const Splash = () => {
           <p style={{ fontSize: 11, color: 'rgba(167,139,250,0.7)', letterSpacing: 1.5, textTransform: 'uppercase', marginBottom: 16 }}>
             Virtual Card
           </p>
-          <p style={{ fontSize: 28, fontWeight: 800, color: '#f1f1f9', marginBottom: 20 }}>{formatCurrency(0)}</p>
+          <p style={{ fontSize: 28, fontWeight: 800, color: '#fff', marginBottom: 20 }}>{formatCurrency(0)}</p>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: 12, color: 'rgba(241,241,249,0.5)' }}>John Doe</span>
             <span style={{ fontSize: 13, color: '#a78bfa', letterSpacing: 2 }}>•••• 4291</span>

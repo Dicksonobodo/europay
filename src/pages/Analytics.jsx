@@ -204,7 +204,7 @@ const Analytics = () => {
                             width: '100%', borderRadius: 6,
                             height: `${Math.max(heightPct, m.amount > 0 ? 4 : 0)}%`,
                             background: isCurrentMonth
-                              ? 'linear-gradient(to top, #7c3aed, #a78bfa)'
+                              ? 'linear-gradient(to top, #4f46e5, #c084fc)'
                               : 'var(--bg-elevated)',
                             border: `1px solid ${isCurrentMonth ? 'rgba(124,58,237,0.4)' : 'var(--border)'}`,
                             transition: 'height 0.3s',
@@ -283,8 +283,8 @@ const Analytics = () => {
                           </Pie>
                           <Tooltip
                             formatter={(v) => [fmt(v), 'Spent']}
-                            contentStyle={{ background: '#13131f', border: '1px solid #1e1e30', borderRadius: 10, fontSize: 12 }}
-                            labelStyle={{ color: '#9ca3af' }}
+                            contentStyle={{ background: 'rgba(18,16,37,0.95)', border: '1px solid rgba(167,139,250,0.25)', borderRadius: 12, fontSize: 12 }}
+                            labelStyle={{ color: '#a1a1b5' }}
                           />
                         </RechartsPie>
                       </ResponsiveContainer>
@@ -417,7 +417,7 @@ const Analytics = () => {
         <div style={{ display: 'flex', gap: 12 }}>
           <button onClick={() => setBudgetModal(null)} style={{ flex: 1, background: 'var(--bg-elevated)', border: '1px solid var(--border-light)', borderRadius: 14, padding: 14, color: 'var(--text-primary)', fontSize: 15, fontWeight: 600, cursor: 'pointer' }}>Cancel</button>
           <button onClick={handleSaveBudget} disabled={!budgetAmount || savingBudget} style={{
-            flex: 1, background: 'linear-gradient(135deg, #7c3aed, #5b21b6)', border: 'none',
+            flex: 1, background: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 55%, #4f46e5 100%)', border: 'none',
             borderRadius: 14, padding: 14, color: '#fff', fontSize: 15, fontWeight: 600, cursor: 'pointer',
             opacity: !budgetAmount || savingBudget ? 0.5 : 1,
           }}>{savingBudget ? 'Saving…' : 'Save Budget'}</button>

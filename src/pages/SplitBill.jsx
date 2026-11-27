@@ -112,7 +112,7 @@ const SplitBill = () => {
       </p>
       <p style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 8 }}>All participants have been notified</p>
       <button onClick={() => { setSuccess(false); setDescription(''); setTotalAmount(''); setParticipants([]); setTab('my'); }}
-        style={{ marginTop: 32, background: 'linear-gradient(135deg, #7c3aed, #5b21b6)', border: 'none', borderRadius: 14, padding: '14px 32px', color: '#fff', fontSize: 15, fontWeight: 600, cursor: 'pointer' }}>
+        style={{ marginTop: 32, background: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 55%, #4f46e5 100%)', border: 'none', borderRadius: 14, padding: '14px 32px', color: '#fff', fontSize: 15, fontWeight: 600, cursor: 'pointer' }}>
         View My Bills
       </button>
     </div>
@@ -170,7 +170,7 @@ const SplitBill = () => {
             <div style={{ display: 'flex', gap: 10, marginBottom: 12 }}>
               <input style={{ ...inputStyle, flex: 1 }} placeholder="Search by name…" value={query}
                 onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && handleSearch()} />
-              <button onClick={handleSearch} style={{ background: 'linear-gradient(135deg, #7c3aed, #5b21b6)', border: 'none', borderRadius: 14, padding: '14px 16px', cursor: 'pointer' }}>
+              <button onClick={handleSearch} style={{ background: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 55%, #4f46e5 100%)', border: 'none', borderRadius: 14, padding: '14px 16px', cursor: 'pointer' }}>
                 <Search size={18} color="#fff" />
               </button>
             </div>
@@ -181,7 +181,7 @@ const SplitBill = () => {
                 borderRadius: 14, padding: '12px 16px', display: 'flex', alignItems: 'center', gap: 12,
                 cursor: 'pointer', marginBottom: 8, textAlign: 'left',
               }}>
-                <div style={{ width: 36, height: 36, background: 'linear-gradient(135deg, #7c3aed, #2d1b69)', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={{ width: 36, height: 36, background: 'linear-gradient(135deg, #8b5cf6 0%, #5b21b6 55%, #312e81 100%)', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <span style={{ fontSize: 14, fontWeight: 700, color: '#fff' }}>{u.fullName[0]}</span>
                 </div>
                 <div style={{ flex: 1 }}>
@@ -196,7 +196,7 @@ const SplitBill = () => {
               <div style={{ marginBottom: 20 }}>
                 <div style={{ background: 'var(--bg-card)', borderRadius: 16, border: '1px solid var(--border)', overflow: 'hidden' }}>
                   <div style={{ padding: '12px 16px', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', gap: 12 }}>
-                    <div style={{ width: 36, height: 36, background: 'linear-gradient(135deg, #7c3aed, #2d1b69)', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <div style={{ width: 36, height: 36, background: 'linear-gradient(135deg, #8b5cf6 0%, #5b21b6 55%, #312e81 100%)', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <span style={{ fontSize: 14, fontWeight: 700, color: '#fff' }}>{userData?.fullName?.[0]}</span>
                     </div>
                     <div style={{ flex: 1 }}>
@@ -235,7 +235,7 @@ const SplitBill = () => {
             {error && <div style={{ background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)', borderRadius: 12, padding: '12px 16px', color: '#ef4444', fontSize: 14, marginBottom: 16 }}>{error}</div>}
 
             <button onClick={handleCreate} disabled={!description || !totalAmount || participants.length === 0 || loading} style={{
-              width: '100%', background: 'linear-gradient(135deg, #7c3aed, #5b21b6)', border: 'none',
+              width: '100%', background: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 55%, #4f46e5 100%)', border: 'none',
               borderRadius: 14, padding: 16, color: '#fff', fontSize: 15, fontWeight: 600,
               cursor: !description || !totalAmount || participants.length === 0 || loading ? 'not-allowed' : 'pointer',
               opacity: !description || !totalAmount || participants.length === 0 || loading ? 0.5 : 1,
@@ -317,7 +317,7 @@ const SplitBill = () => {
                   </div>
                   {myStatus === 'pending' && (
                     <button onClick={() => setPayModal(bill)} style={{
-                      width: '100%', background: 'linear-gradient(135deg, #7c3aed, #5b21b6)', border: 'none',
+                      width: '100%', background: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 55%, #4f46e5 100%)', border: 'none',
                       borderRadius: 10, padding: '10px', color: '#fff', fontSize: 13, fontWeight: 600, cursor: 'pointer',
                     }}>Pay {fmt(bill.perPerson)}</button>
                   )}
@@ -337,7 +337,7 @@ const SplitBill = () => {
         {error && <div style={{ background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)', borderRadius: 12, padding: '12px 16px', color: '#ef4444', fontSize: 14, marginBottom: 16 }}>{error}</div>}
         <div style={{ display: 'flex', gap: 12 }}>
           <button onClick={() => { setPayModal(null); setError(''); }} style={{ flex: 1, background: 'var(--bg-elevated)', border: '1px solid var(--border-light)', borderRadius: 14, padding: 14, color: 'var(--text-primary)', fontSize: 15, fontWeight: 600, cursor: 'pointer' }}>Cancel</button>
-          <button onClick={handlePay} disabled={loading} style={{ flex: 1, background: 'linear-gradient(135deg, #7c3aed, #5b21b6)', border: 'none', borderRadius: 14, padding: 14, color: '#fff', fontSize: 15, fontWeight: 600, cursor: 'pointer', opacity: loading ? 0.5 : 1 }}>
+          <button onClick={handlePay} disabled={loading} style={{ flex: 1, background: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 55%, #4f46e5 100%)', border: 'none', borderRadius: 14, padding: 14, color: '#fff', fontSize: 15, fontWeight: 600, cursor: 'pointer', opacity: loading ? 0.5 : 1 }}>
             {loading ? 'Paying…' : 'Confirm Pay'}
           </button>
         </div>

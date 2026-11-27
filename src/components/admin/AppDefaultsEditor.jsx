@@ -127,7 +127,7 @@ const AppDefaultsEditor = () => {
               padding: 12,
               border: 'none',
               borderRadius: 12,
-              background: 'linear-gradient(135deg, #7c3aed, #5b21b6)',
+              background: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 55%, #4f46e5 100%)',
               color: '#fff',
               fontWeight: 700,
               opacity: saving ? 0.6 : 1,

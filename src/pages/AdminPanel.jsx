@@ -351,7 +351,7 @@ const AdminPanel = () => {
       <div
         style={{
           background:
-            'linear-gradient(135deg, #0f0f1a, #1a0a2e)',
+            'linear-gradient(135deg, #0e0c1c, #1c1140)',
           borderBottom: '1px solid var(--border)',
           padding: '56px 20px 20px',
         }}

@@ -15,6 +15,8 @@ const TransactionItem = ({ tx, onClick }) => {
   return (
     <div
       onClick={onClick}
+      className="ep-tx-row"
+      data-clickable={onClick ? 'true' : undefined}
       style={{
         display: 'flex', alignItems: 'center', gap: 14,
         padding: '14px 0',
@@ -23,23 +25,26 @@ const TransactionItem = ({ tx, onClick }) => {
       }}
     >
       <div style={{
-        width: 42, height: 42, borderRadius: 12, flexShrink: 0,
-        background: isCredit ? 'rgba(16,185,129,0.12)' : 'rgba(239,68,68,0.12)',
+        width: 42, height: 42, borderRadius: 13, flexShrink: 0,
+        background: isCredit
+          ? 'linear-gradient(135deg, rgba(16,185,129,0.2), rgba(16,185,129,0.06))'
+          : 'linear-gradient(135deg, rgba(239,68,68,0.2), rgba(239,68,68,0.06))',
+        border: isCredit ? '1px solid rgba(16,185,129,0.22)' : '1px solid rgba(239,68,68,0.22)',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
       }}>
         {isCredit
-          ? <ArrowDownLeft size={18} color="#10b981" />
-          : <ArrowUpRight size={18} color="#ef4444" />
+          ? <ArrowDownLeft size={18} color="#34d399" />
+          : <ArrowUpRight size={18} color="#f87171" />
         }
       </div>
-      <div style={{ flex: 1 }}>
+      <div style={{ flex: 1, minWidth: 0 }}>
         <p style={{ fontSize: 14, fontWeight: 600, color: 'var(--text-primary)', marginBottom: 3 }}>
           {tx.description}
         </p>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <p style={{ fontSize: 11, color: 'var(--text-secondary)' }}>{dateStr} · {timeStr}</p>
           <span style={{
-            fontSize: 10, fontWeight: 600, padding: '2px 7px', borderRadius: 5,
+            fontSize: 10, fontWeight: 600, padding: '2px 7px', borderRadius: 6,
             background: cat.bg, color: cat.color, border: `1px solid ${cat.border}`,
             display: 'inline-flex', alignItems: 'center', gap: 4,
           }}>
@@ -50,7 +55,7 @@ const TransactionItem = ({ tx, onClick }) => {
       </div>
       <p style={{
         fontSize: 15, fontWeight: 700,
-        color: isCredit ? '#10b981' : '#ef4444',
+        color: isCredit ? '#34d399' : '#f87171',
       }}>
         {isCredit ? '+' : '-'}{formatCurrency(tx.amount)}
       </p>

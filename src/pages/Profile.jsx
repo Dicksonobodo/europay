@@ -184,7 +184,7 @@ const Profile = () => {
 
         {/* User Card */}
         <div style={{
-          background: 'linear-gradient(135deg, #0f0f1a, #1e0a3c)',
+          background: 'linear-gradient(135deg, #140c2e 0%, #2a1466 60%, #312e81 100%)',
           borderRadius: 24, padding: '24px 20px',
           border: '1px solid rgba(124,58,237,0.3)', marginBottom: 16,
         }}>
@@ -194,7 +194,7 @@ const Profile = () => {
             <div style={{ position: 'relative', flexShrink: 0 }}>
               <div style={{
                 width: 64, height: 64,
-                background: 'linear-gradient(135deg, #7c3aed, #2d1b69)',
+                background: 'linear-gradient(135deg, #8b5cf6 0%, #5b21b6 55%, #312e81 100%)',
                 borderRadius: 20,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 border: '2px solid rgba(124,58,237,0.5)',
@@ -233,9 +233,9 @@ const Profile = () => {
                 style={{
                   position: 'absolute', bottom: -6, right: -6,
                   width: 28, height: 28,
-                  background: 'linear-gradient(135deg, #7c3aed, #5b21b6)',
+                  background: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 55%, #4f46e5 100%)',
                   borderRadius: '50%',
-                  border: '2px solid #0f0f1a',
+                  border: '2px solid #140c2e',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   cursor: 'pointer',
                   boxShadow: '0 2px 8px rgba(124,58,237,0.5)',
@@ -467,7 +467,7 @@ const Profile = () => {
             borderRadius: 14, padding: 14, color: 'var(--text-primary)', fontSize: 15, fontWeight: 600, cursor: 'pointer',
           }}>Cancel</button>
           <button onClick={handleSetLimit} disabled={!newLimit || limitLoading} style={{
-            flex: 1, background: 'linear-gradient(135deg, #7c3aed, #5b21b6)', border: 'none',
+            flex: 1, background: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 55%, #4f46e5 100%)', border: 'none',
             borderRadius: 14, padding: 14, color: '#fff', fontSize: 15, fontWeight: 600, cursor: 'pointer',
             opacity: !newLimit || limitLoading ? 0.5 : 1,
           }}>{limitLoading ? 'Saving…' : 'Save Limit'}</button>

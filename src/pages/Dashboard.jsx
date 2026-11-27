@@ -47,13 +47,13 @@ const Dashboard = () => {
   if (showNotifications) return <NotificationCentre onBack={() => setShowNotifications(false)} />;
 
   const actions = [
-    { icon: ArrowLeftRight, label: 'Transfer', path: '/transfer', color: '#7c3aed' },
-    { icon: ArrowDownCircle, label: 'Withdraw', path: '/withdraw', color: '#5b21b6' },
-    { icon: HandCoins, label: 'Request', path: '/request', color: '#6d28d9' },
-    { icon: Repeat, label: 'Schedule', path: '/scheduled', color: '#4c1d95' },
-    { icon: Users, label: 'Split Bill', path: '/split', color: '#3b0764' },
-    { icon: BarChart2, label: 'Analytics', path: '/analytics', color: '#7c3aed' },
-    { icon: TrendingUp, label: 'Upgrade', action: () => navigate('/profile'), color: '#5b21b6' },
+    { icon: ArrowLeftRight, label: 'Transfer', path: '/transfer', color: '#a78bfa' },
+    { icon: ArrowDownCircle, label: 'Withdraw', path: '/withdraw', color: '#818cf8' },
+    { icon: HandCoins, label: 'Request', path: '/request', color: '#34d399' },
+    { icon: Repeat, label: 'Schedule', path: '/scheduled', color: '#38bdf8' },
+    { icon: Users, label: 'Split Bill', path: '/split', color: '#f472b6' },
+    { icon: BarChart2, label: 'Analytics', path: '/analytics', color: '#c084fc' },
+    { icon: TrendingUp, label: 'Upgrade', action: () => navigate('/profile'), color: '#fbbf24' },
   ];
 
   return (
@@ -65,8 +65,9 @@ const Dashboard = () => {
       {refreshing && (
         <div style={{
           position: 'fixed', top: 0, left: '50%', transform: 'translateX(-50%)',
-          zIndex: 200, background: 'rgba(124,58,237,0.9)',
-          borderRadius: '0 0 12px 12px', padding: '8px 20px',
+          zIndex: 200, background: 'linear-gradient(135deg, #8b5cf6, #4f46e5)',
+          borderRadius: '0 0 14px 14px', padding: '8px 20px',
+          boxShadow: '0 10px 30px -8px rgba(124,58,237,0.7)',
         }}>
           <p style={{ fontSize: 12, color: '#fff', fontWeight: 600 }}>Refreshing…</p>
         </div>
@@ -76,7 +77,7 @@ const Dashboard = () => {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
           <div>
             <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 2 }}>Good day,</p>
-            <h2 style={{ fontSize: 22, fontWeight: 800, color: 'var(--text-primary)' }}>{firstName} 👋</h2>
+            <h2 style={{ fontSize: 22, fontWeight: 800, color: 'var(--text-primary)' }}>{firstName}</h2>
           </div>
           <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
             <button onClick={() => setShowNotifications(true)} style={{
@@ -87,7 +88,7 @@ const Dashboard = () => {
             }}>
               <Bell size={18} color="var(--text-secondary)" />
               {unreadCount > 0 && (
-                <div style={{
+                <div className="ep-badge-pulse" style={{
                   position: 'absolute', top: -4, right: -4, background: '#ef4444',
                   borderRadius: '50%', width: 16, height: 16,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -98,7 +99,7 @@ const Dashboard = () => {
             </button>
             <div style={{
               width: 42, height: 42,
-              background: 'linear-gradient(135deg, #7c3aed, #2d1b69)',
+              background: 'linear-gradient(135deg, #8b5cf6 0%, #5b21b6 55%, #312e81 100%)',
               borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center',
               border: '1px solid rgba(124,58,237,0.3)',
               overflow: 'hidden',
@@ -140,14 +141,20 @@ const Dashboard = () => {
       {/* Quick Actions */}
       <div style={{ padding: '0 20px 24px' }}>
         <p style={{ fontSize: 12, color: 'var(--text-secondary)', fontWeight: 600, letterSpacing: 1, textTransform: 'uppercase', marginBottom: 16 }}>Quick Actions</p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10 }}>
+        <div className="ep-stagger" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10 }}>
           {actions.map(({ icon: Icon, label, path, action, color }) => (
             <button key={label} onClick={action || (() => navigate(path))} style={{
               background: 'var(--bg-card)', border: '1px solid var(--border)',
-              borderRadius: 14, padding: '14px 6px', cursor: 'pointer',
+              borderRadius: 16, padding: '14px 6px', cursor: 'pointer',
               display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 7,
+              boxShadow: 'var(--shadow-card)',
             }}>
-              <div style={{ width: 38, height: 38, background: `${color}22`, borderRadius: 11, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <div style={{
+                width: 38, height: 38, borderRadius: 12,
+                background: `linear-gradient(135deg, ${color}33, ${color}10)`,
+                border: `1px solid ${color}2e`,
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+              }}>
                 <Icon size={17} color={color} />
               </div>
               <span style={{ fontSize: 10, color: 'var(--text-secondary)', fontWeight: 600 }}>{label}</span>
@@ -160,7 +167,7 @@ const Dashboard = () => {
       {transactions.length > 1 && (
         <div style={{ padding: '0 20px 24px' }}>
           <p style={{ fontSize: 12, color: 'var(--text-secondary)', fontWeight: 600, letterSpacing: 1, textTransform: 'uppercase', marginBottom: 16 }}>Balance Trend</p>
-          <div style={{ background: 'var(--bg-card)', borderRadius: 20, padding: 16, border: '1px solid var(--border)' }}>
+          <div style={{ background: 'var(--bg-card)', borderRadius: 20, padding: 16, border: '1px solid var(--border)', boxShadow: 'var(--shadow-card)' }}>
             <BalanceChart transactions={transactions} />
           </div>
         </div>
@@ -181,7 +188,7 @@ const Dashboard = () => {
           </button>
         </div>
 
-        <div style={{ background: 'var(--bg-card)', borderRadius: 20, border: '1px solid var(--border)', overflow: 'hidden' }}>
+        <div style={{ background: 'var(--bg-card)', borderRadius: 20, border: '1px solid var(--border)', overflow: 'hidden', boxShadow: 'var(--shadow-card)' }}>
           {loading ? (
             <p style={{ padding: 20, textAlign: 'center', color: 'var(--text-secondary)', fontSize: 14 }}>Loading…</p>
           ) : transactions.length === 0 ? (
@@ -191,7 +198,7 @@ const Dashboard = () => {
             </div>
           ) : (
             <>
-              <div style={{ padding: '0 16px' }}>
+              <div className="ep-stagger" style={{ padding: '0 16px' }}>
                 {transactions.map((tx) => (
                   <TransactionItem key={tx.id} tx={tx} onClick={() => navigate('/transactions', { state: { openTx: tx } })} />
                 ))}

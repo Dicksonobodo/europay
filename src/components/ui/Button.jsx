@@ -4,18 +4,18 @@ const Button = ({ children, onClick, variant = 'primary', disabled, style = {}, 
     borderRadius: 14,
     padding: '14px 24px',
     fontSize: 15,
-    fontWeight: 600,
+    fontWeight: 700,
+    letterSpacing: 0.1,
     cursor: disabled ? 'not-allowed' : 'pointer',
-    transition: 'all 0.2s',
     width: fullWidth ? '100%' : 'auto',
     opacity: disabled ? 0.5 : 1,
   };
 
   const variants = {
     primary: {
-      background: 'linear-gradient(135deg, #7c3aed, #5b21b6)',
+      background: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 55%, #4f46e5 100%)',
       color: '#fff',
-      boxShadow: '0 4px 20px rgba(124,58,237,0.4)',
+      boxShadow: '0 8px 24px -8px rgba(124,58,237,0.6), inset 0 1px 0 rgba(255,255,255,0.18)',
     },
     secondary: {
       background: 'var(--bg-elevated)',
@@ -34,7 +34,12 @@ const Button = ({ children, onClick, variant = 'primary', disabled, style = {}, 
   };
 
   return (
-    <button onClick={onClick} disabled={disabled} style={{ ...base, ...variants[variant], ...style }}>
+    <button
+      onClick={onClick}
+      disabled={disabled}
+      className={`ep-btn ep-btn--${variant}`}
+      style={{ ...base, ...variants[variant], ...style }}
+    >
       {children}
     </button>
   );

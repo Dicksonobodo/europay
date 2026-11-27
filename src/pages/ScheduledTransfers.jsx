@@ -96,7 +96,7 @@ const ScheduledTransfers = () => {
         {fmt(parseFloat(amount))} will be sent {frequency} to {selected?.fullName}
       </p>
       <button onClick={() => { setSuccess(false); setSelected(null); setAmount(''); setNote(''); setQuery(''); setResults([]); setTab('active'); }}
-        style={{ marginTop: 32, background: 'linear-gradient(135deg, #7c3aed, #5b21b6)', border: 'none', borderRadius: 14, padding: '14px 32px', color: '#fff', fontSize: 15, fontWeight: 600, cursor: 'pointer' }}>
+        style={{ marginTop: 32, background: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 55%, #4f46e5 100%)', border: 'none', borderRadius: 14, padding: '14px 32px', color: '#fff', fontSize: 15, fontWeight: 600, cursor: 'pointer' }}>
         View Schedules
       </button>
     </div>
@@ -145,7 +145,7 @@ const ScheduledTransfers = () => {
                 <div style={{ display: 'flex', gap: 10, marginBottom: 16 }}>
                   <input style={{ ...inputStyle, flex: 1 }} placeholder="Search by name…" value={query}
                     onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && handleSearch()} />
-                  <button onClick={handleSearch} style={{ background: 'linear-gradient(135deg, #7c3aed, #5b21b6)', border: 'none', borderRadius: 14, padding: '14px 16px', cursor: 'pointer' }}>
+                  <button onClick={handleSearch} style={{ background: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 55%, #4f46e5 100%)', border: 'none', borderRadius: 14, padding: '14px 16px', cursor: 'pointer' }}>
                     <Search size={18} color="#fff" />
                   </button>
                 </div>
@@ -156,7 +156,7 @@ const ScheduledTransfers = () => {
                     borderRadius: 16, padding: 16, display: 'flex', alignItems: 'center', gap: 14,
                     cursor: 'pointer', marginBottom: 10, textAlign: 'left',
                   }}>
-                    <div style={{ width: 44, height: 44, background: 'linear-gradient(135deg, #7c3aed, #2d1b69)', borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <div style={{ width: 44, height: 44, background: 'linear-gradient(135deg, #8b5cf6 0%, #5b21b6 55%, #312e81 100%)', borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <span style={{ fontSize: 16, fontWeight: 700, color: '#fff' }}>{u.fullName[0]}</span>
                     </div>
                     <div>
@@ -169,7 +169,7 @@ const ScheduledTransfers = () => {
             ) : (
               <>
                 <div style={{ background: 'var(--bg-card)', borderRadius: 16, padding: 16, border: '1px solid var(--border)', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 14 }}>
-                  <div style={{ width: 44, height: 44, background: 'linear-gradient(135deg, #7c3aed, #2d1b69)', borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: 44, height: 44, background: 'linear-gradient(135deg, #8b5cf6 0%, #5b21b6 55%, #312e81 100%)', borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <span style={{ fontSize: 16, fontWeight: 700, color: '#fff' }}>{selected.fullName[0]}</span>
                   </div>
                   <div style={{ flex: 1 }}>
@@ -222,7 +222,7 @@ const ScheduledTransfers = () => {
                 {error && <div style={{ background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)', borderRadius: 12, padding: '12px 16px', color: '#ef4444', fontSize: 14, marginBottom: 16 }}>{error}</div>}
 
                 <button onClick={handleCreate} disabled={!amount || !startDate || loading} style={{
-                  width: '100%', background: 'linear-gradient(135deg, #7c3aed, #5b21b6)', border: 'none',
+                  width: '100%', background: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 55%, #4f46e5 100%)', border: 'none',
                   borderRadius: 14, padding: 16, color: '#fff', fontSize: 15, fontWeight: 600,
                   cursor: !amount || !startDate || loading ? 'not-allowed' : 'pointer',
                   opacity: !amount || !startDate || loading ? 0.5 : 1,

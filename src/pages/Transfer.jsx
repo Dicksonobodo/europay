@@ -215,7 +215,7 @@ const Transfer = () => {
                 disabled={searching || !query.trim()}
                 aria-label="Search recipients"
                 style={{
-                background: 'linear-gradient(135deg, #7c3aed, #5b21b6)',
+                background: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 55%, #4f46e5 100%)',
                 border: 'none', borderRadius: 14, padding: '14px 16px', cursor: 'pointer',
                 opacity: searching || !query.trim() ? 0.6 : 1,
               }}>
@@ -233,7 +233,7 @@ const Transfer = () => {
               }}>
                 <div style={{
                   width: 44, height: 44,
-                  background: 'linear-gradient(135deg, #7c3aed, #2d1b69)',
+                  background: 'linear-gradient(135deg, #8b5cf6 0%, #5b21b6 55%, #312e81 100%)',
                   borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center',
                   flexShrink: 0,
                 }}>
@@ -258,7 +258,7 @@ const Transfer = () => {
             <h2 style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 10 }}>Transfer to</h2>
             <div style={{ background: 'var(--bg-card)', borderRadius: 16, padding: 20, border: '1px solid var(--border)', marginBottom: 20 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 4 }}>
-                <div style={{ width: 44, height: 44, background: 'linear-gradient(135deg, #7c3aed, #2d1b69)', borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={{ width: 44, height: 44, background: 'linear-gradient(135deg, #8b5cf6 0%, #5b21b6 55%, #312e81 100%)', borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <span style={{ fontSize: 16, fontWeight: 700, color: '#fff' }}>{selected.fullName[0]}</span>
                 </div>
                 <div>

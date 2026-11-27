@@ -1,6 +1,6 @@
 /* App-level styles */
 .page-container {
   min-height: 100vh;
-  background-color: var(--bg-primary);
+  background-color: transparent;
   padding-bottom: 96px;
 }

@@ -81,7 +81,7 @@ const Onboarding = ({ onFinish }) => {
         <button
           onClick={() => isLast ? onFinish() : setStep(step + 1)}
           style={{
-            width: '100%', background: 'linear-gradient(135deg, #7c3aed, #5b21b6)',
+            width: '100%', background: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 55%, #4f46e5 100%)',
             border: 'none', borderRadius: 16, padding: '16px',
             color: '#fff', fontSize: 16, fontWeight: 700, cursor: 'pointer',
             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,

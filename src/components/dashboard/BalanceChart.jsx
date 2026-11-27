@@ -23,19 +23,36 @@ const BalanceChart = ({ transactions }) => {
         <AreaChart data={data} margin={{ top: 5, right: 0, left: 0, bottom: 0 }}>
           <defs>
             <linearGradient id="purpleGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#7c3aed" stopOpacity={0.3} />
-              <stop offset="95%" stopColor="#7c3aed" stopOpacity={0} />
+              <stop offset="0%" stopColor="#8b5cf6" stopOpacity={0.4} />
+              <stop offset="100%" stopColor="#4f46e5" stopOpacity={0} />
+            </linearGradient>
+            <linearGradient id="purpleStroke" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#6366f1" />
+              <stop offset="100%" stopColor="#c084fc" />
             </linearGradient>
           </defs>
-          <XAxis dataKey="name" tick={{ fontSize: 10, fill: '#4b5563' }} axisLine={false} tickLine={false} />
+          <XAxis dataKey="name" tick={{ fontSize: 10, fill: '#6b6985' }} axisLine={false} tickLine={false} />
           <YAxis hide />
           <Tooltip
-            contentStyle={{ background: '#13131f', border: '1px solid #1e1e30', borderRadius: 10, fontSize: 12 }}
-            labelStyle={{ color: '#9ca3af' }}
-            itemStyle={{ color: '#a78bfa' }}
+            cursor={{ stroke: 'rgba(167,139,250,0.35)', strokeDasharray: '3 3' }}
+            contentStyle={{
+              background: 'rgba(18,16,37,0.95)', border: '1px solid rgba(167,139,250,0.25)',
+              borderRadius: 12, fontSize: 12, boxShadow: '0 12px 30px -10px rgba(0,0,0,0.6)',
+            }}
+            labelStyle={{ color: '#a1a1b5' }}
+            itemStyle={{ color: '#c4b5fd' }}
             formatter={(v) => [formatCurrency(v), 'Balance']}
           />
-          <Area type="monotone" dataKey="balance" stroke="#7c3aed" strokeWidth={2} fill="url(#purpleGrad)" />
+          <Area
+            type="monotone"
+            dataKey="balance"
+            stroke="url(#purpleStroke)"
+            strokeWidth={2.5}
+            fill="url(#purpleGrad)"
+            activeDot={{ r: 5, fill: '#c4b5fd', stroke: '#4f46e5', strokeWidth: 2 }}
+            animationDuration={1200}
+            animationEasing="ease-out"
+          />
         </AreaChart>
       </ResponsiveContainer>
     </div>
